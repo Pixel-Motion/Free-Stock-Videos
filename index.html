@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelMotion – Free Stock Videos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <div class="logo">
+    <picture class="logo-img-wrap">
+      <img src="assets/logo.png" alt="PixelMotion logo" class="logo-img" width="36" height="36" decoding="async" />
+    </picture>
+    <span class="logo-text"><span class="pixel">Pixel</span><span class="motion">Motion</span></span>
+  </div>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#" onclick="Search.filterCategory('all')">Home</a>
+      <a href="#about">About</a>
+    </div>
+    <button type="button" class="btn-request" aria-label="Request a new stock video"
+            onclick="window.open('https://docs.google.com/forms/d/e/1FAIpQLSf7Fd2fRdNZxTsvUnBHrN9zQh3cGmeWMjuEmIuX1gEFZL9n3w/viewform?usp=dialog','_blank','noopener,noreferrer')">
+      <svg class="btn-request-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m22 8-6 4 6 4V8Z"/>
+        <rect x="2" y="6" width="14" height="12" rx="2"/>
+      </svg>
+      <span>Request a Video?</span>
+    </button>
+    <button type="button" class="btn-subscribe"
+            onclick="window.open('https://www.youtube.com/@PixelMotion-Free-Stock-Videos?sub_confirmation=1','_blank','noopener,noreferrer')">
+      Subscribe
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<div class="hero">
+  <h1>Free <span>Stock Videos</span></h1>
+  <p>Discover thousands of high-quality, royalty-free stock videos.</p>
+  <div class="search-bar">
+    <div class="search-input-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search videos by title, category..." oninput="Search.handleSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();Search.handleSearch();}" />
+    </div>
+    <div class="ratio-dropdown" id="ratioDropdown">
+      <button type="button" class="ratio-trigger" id="ratioTrigger" aria-haspopup="listbox" aria-expanded="false">
+        <span class="ratio-trigger-label" id="ratioTriggerLabel">16:9</span>
+        <svg class="ratio-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+      <ul class="ratio-panel" id="ratioPanel" role="listbox" hidden>
+        <li class="ratio-option" role="option" data-value="16:9" tabindex="0">Landscape (16:9)</li>
+        <li class="ratio-option" role="option" data-value="9:16" tabindex="0">Portrait (9:16)</li>
+        <li class="ratio-option" role="option" data-value="all"   tabindex="0">All Ratios</li>
+      </ul>
+    </div>
+    <button class="search-btn" onclick="Search.handleSearch()">Search</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ CATEGORY PILLS ═══════════════════ -->
+<div class="categories" id="categoryPills"></div>
+
+<!-- ═══════════════════ GRID ═══════════════════ -->
+<div class="section-title" id="sectionTitle">🎬 Featured Videos</div>
+<div class="video-grid" id="videoGrid"></div>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section id="about" class="about-section" aria-labelledby="about-title">
+  <div class="about-inner">
+    <div class="about-head">
+      <span class="about-eyebrow">About Us</span>
+      <h2 class="about-title" id="about-title">About <span class="about-title-accent">PixelMotion</span></h2>
+      <p class="about-lede">
+        A curated library of free, high-quality stock videos for creators,
+        marketers, and storytellers — built so great footage is never behind a paywall.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+        </div>
+        <h3>Curated Footage</h3>
+        <p>Every clip is hand-picked and tagged across landscape and portrait formats, so you find the right shot in seconds — not minutes.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 15 8.5 22 9.3 17 14.1 18.5 21 12 17.8 5.5 21 7 14.1 2 9.3 9 8.5z"/>
+          </svg>
+        </div>
+        <h3>100% Free</h3>
+        <p>No subscriptions, no watermarks, no signup walls. Browse, preview, and use the videos in your projects without ever reaching for a credit card.</p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <h3>Built by Request</h3>
+        <p>Missing a clip? Tell us what you need and we'll add it to the library. PixelMotion grows around the videos our community asks for.</p>
+      </div>
+    </div>
+
+    <div class="about-foot">
+      <p class="about-foot-text">
+        Have feedback, a question, or a clip idea? We read every message.
+      </p>
+      <a class="about-cta" href="#" onclick="document.querySelector('.btn-request').click();return false;">
+        Request a Video →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  &copy; 2026 <span>PixelMotion</span>. All rights reserved by CodeByRushi.
+</footer>
+
+<!-- ═══════════════════ LIGHTBOX (FULL PLAYER) ═══════════════════ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="Lightbox.close()">✕</button>
+    <div class="lb-video-wrap">
+      <!-- Container for the YouTube IFrame Player. The YT API replaces
+           this div's contents with its own <iframe> the first time
+           LightboxPlayer.open() is called, then reuses that same iframe
+           for every subsequent video — no recreation per video, so no
+           visible reflow or black flash when swapping videos. -->
+      <div id="lbPlayer"></div>
+    </div>
+    <div class="lb-info">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-desc" id="lbDesc"></div>
+      </div>
+      <div class="lb-actions">
+        <button class="lb-btn lb-btn-fav" onclick="Lightbox.toggleFav()" id="favBtn">♡ Favourite</button>
+        <button class="lb-btn lb-btn-dl" onclick="Lightbox.openYouTube()">▶ Open on YouTube</button>
+      </div>
+    </div>
+
+    <!-- Related / "More Like This" recommendations. Filled in by Related.render().
+         Each card is a real .video-card so it inherits the homepage hover-autoplay
+         behavior — same handlers, same look. -->
+    <div class="lb-related" id="lbRelated">
+      <div class="lb-related-head">
+        <h3 class="lb-related-title">More Like This</h3>
+        <span class="lb-related-sub">Videos picked based on category &amp; tags</span>
+      </div>
+      <div class="lb-related-grid" id="lbRelatedGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ LOGIN MODAL (admin gate) ═══════════════════ -->
+<div class="login-overlay" id="loginModal">
+  <div class="login-inner">
+    <button class="admin-close" style="position:absolute;top:14px;right:14px;" onclick="Auth.close()" type="button">✕</button>
+    <h3>🔒 Admin Login</h3>
+    <p style="color:#aaa;font-size:.85rem;margin-bottom:18px;">Restricted area. Sign in to manage videos.</p>
+    <form onsubmit="submitLoginForm(event)">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-user" autocomplete="username" placeholder="Username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" autocomplete="current-password" placeholder="Password" />
+      </div>
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════ TOAST ═══════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════════ ADMIN PANEL ═══════════════════ -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header">
+      <h2>⚙ Admin Panel</h2>
+      <button class="admin-close" onclick="Admin.close()">✕</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-lbl">Total Videos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statCats">0</div>
+          <div class="stat-lbl">Categories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statFavs">0</div>
+          <div class="stat-lbl">Favourited</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs">
+        <button class="a-tab active" data-tab="add"      onclick="Admin.switchTab('add')">➕ Add Video</button>
+        <button class="a-tab"        data-tab="manage"   onclick="Admin.switchTab('manage')">📋 Manage Videos</button>
+        <button class="a-tab"        data-tab="settings" onclick="Admin.switchTab('settings')">🔧 Settings</button>
+      </div>
+
+      <!-- TAB: ADD VIDEO -->
+      <div class="tab-panel active" id="tab-add">
+
+        <!-- Paste-link auto-filler. Pulls title/author/thumbnail from
+             YouTube's no-key oEmbed endpoint so the form fills itself. -->
+        <div class="yt-fetcher-box">
+          <label for="f-ytlink">🔗 Paste YouTube link to auto-fill</label>
+          <div class="yt-fetcher-row">
+            <input type="text" id="f-ytlink"
+                   placeholder="https://youtu.be/PeTm94iTRWQ or any YouTube URL" />
+            <button type="button" class="btn-primary" id="fetchBtn"
+                    onclick="YTFetcher.fetchFromLink(document.getElementById('f-ytlink').value)">✨ Auto-fill</button>
+          </div>
+          <small class="yt-fetcher-hint">
+            Parses the video ID, fetches title/author/thumbnail from YouTube, and fills the form below.
+          </small>
+        </div>
+
+        <div class="thumb-preview-box" id="thumbPreviewBox">
+          <span id="thumbPreviewText">Thumbnail preview will appear here</span>
+          <img id="thumbPreviewImg" style="display:none;" src="" alt="preview"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Video Title *</label>
+            <input type="text" id="f-title" placeholder="e.g. Aerial Ocean View" />
+          </div>
+          <div class="form-group">
+            <label>Category * <small style="color:#666;">(choose one or more)</small></label>
+            <div class="cat-checklist" id="f-cat-list" role="group" aria-label="Categories"></div>
+            <div class="cat-add-row">
+              <input type="text" id="f-cat-new" placeholder="Add new category…" maxlength="30" />
+              <button type="button" class="btn-secondary" onclick="Admin.addCategory('f-cat-new')">＋ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Aspect Ratio *</label>
+            <select id="f-ratio">
+              <option value="16:9">🖥 16:9 — Landscape</option>
+              <option value="9:16">📱 9:16 — Portrait / Shorts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Duration (display label)</label>
+            <input type="text" id="f-dur" value="0:08" placeholder="e.g. 0:30" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>YouTube Video ID * <small style="color:#666;">(e.g. dQw4w9WgXcQ from youtube.com/watch?v=<b>dQw4w9WgXcQ</b>)</small></label>
+          <input type="text" id="f-ytid" placeholder="YouTube Video ID" oninput="Admin.onYtIdChange()" />
+        </div>
+
+        <div class="form-group">
+          <label>Custom Thumbnail URL <small style="color:#666;">(leave blank to use YouTube auto-thumbnail)</small></label>
+          <input type="text" id="f-thumb" placeholder="https://images.pexels.com/..." oninput="Admin.onThumbChange()" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="f-desc" placeholder="Short description of the video..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Author / Creator</label>
+          <input type="text" id="f-author" placeholder="e.g. John Doe" />
+        </div>
+
+        <div class="form-group">
+          <label>Tags <small style="color:#666;">(comma-separated)</small></label>
+          <input type="text" id="f-tags" placeholder="ocean, aerial, nature, blue" />
+        </div>
+
+        <button class="btn-primary" id="addBtn" onclick="Admin.saveVideo()">➕ Add Video to Library</button>
+      </div>
+
+      <!-- TAB: MANAGE VIDEOS -->
+      <div class="tab-panel" id="tab-manage">
+        <div id="adminVideoList" class="admin-video-list"></div>
+      </div>
+
+      <!-- TAB: SETTINGS -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="settings-card">
+          <h3>Site Settings</h3>
+          <div class="form-group">
+            <label>Site Name</label>
+            <input type="text" id="s-sitename" value="PixelMotion" />
+          </div>
+          <div class="form-group">
+            <label>Site Tagline</label>
+            <input type="text" id="s-tagline" value="Free Stock Videos for Everyone" />
+          </div>
+          <button class="btn-primary" style="margin-top:4px;" onclick="Settings.save()">Save Settings</button>
+        </div>
+        <div class="settings-card">
+          <h3>Hover Preview Settings</h3>
+          <div class="toggle-row">
+            <span>Auto-play preview on hover</span>
+            <div class="toggle on" id="tog-autoplay" onclick="Settings.toggle('autoplay')"></div>
+          </div>
+          <div class="toggle-row">
+            <span>Loop preview after 8 seconds</span>
+            <div class="toggle on" id="tog-loop" onclick="Settings.toggle('loop')"></div>
+          </div>
+          <div class="toggle-row">
+            <span>Mute preview audio</span>
+            <div class="toggle on" id="tog-mute" onclick="Settings.toggle('mute')"></div>
+          </div>
+        </div>
+        <div class="settings-card">
+          <h3>Danger Zone</h3>
+          <button class="btn-del" style="width:100%;padding:11px;" onclick="Admin.clearAllVideos()">🗑 Clear All Videos (Reset)</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ EDIT MODAL ═══════════════════ -->
+<div class="edit-modal" id="editModal">
+  <div class="edit-modal-inner">
+    <button class="admin-close" style="position:absolute;top:16px;right:16px;" onclick="Admin.closeEditModal()">✕</button>
+    <h3>✏ Edit Video</h3>
+    <input type="hidden" id="e-id" />
+    <div class="form-row">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="e-title" />
+      </div>
+      <div class="form-group">
+        <label>Category <small style="color:#666;">(choose one or more)</small></label>
+        <div class="cat-checklist" id="e-cat-list" role="group" aria-label="Categories"></div>
+        <div class="cat-add-row">
+          <input type="text" id="e-cat-new" placeholder="Add new category…" maxlength="30" />
+          <button type="button" class="btn-secondary" onclick="Admin.addCategory('e-cat-new')">＋ Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Aspect Ratio</label>
+        <select id="e-ratio">
+          <option value="16:9">🖥 16:9 — Landscape</option>
+          <option value="9:16">📱 9:16 — Portrait / Shorts</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <input type="text" id="e-dur" value="0:08" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>YouTube Video ID</label>
+      <input type="text" id="e-ytid" />
+    </div>
+    <div class="form-group">
+      <label>Custom Thumbnail URL</label>
+      <input type="text" id="e-thumb" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="e-desc"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Author</label>
+        <input type="text" id="e-author" />
+      </div>
+      <div class="form-group">
+        <label>Tags</label>
+        <input type="text" id="e-tags" placeholder="comma, separated, tags" />
+      </div>
+    </div>
+    <button class="btn-primary" onclick="Admin.saveEdit()">💾 Save Changes</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ JAVASCRIPT (load order matters) ═══════════════════ -->
+<!-- 1. Storage must come first — every other module depends on it. -->
+<script src="js/storage.js"></script>
+<!-- 2. Settings reads/writes through Storage. -->
+<script src="js/settings.js"></script>
+<!-- 3. UI helpers (toast, thumb, uid) used by Search, Lightbox, Admin. -->
+<script src="js/ui.js"></script>
+<!-- 4. Search & filter depend on UI for re-render. -->
+<script src="js/search.js"></script>
+<!-- 5. Preview reads Settings state and is bound per-card by UI. -->
+<script src="js/preview.js"></script>
+<!-- 6. Lightbox needs App.videos + UI/Storage. -->
+<script src="js/lightbox.js"></script>
+<!-- 6a. LightboxPlayer (YT IFrame API driver) defines window.LightboxPlayer.
+     Loaded right after lightbox.js so both globals exist by the time the
+     user opens a video. Lightbox.open() calls LightboxPlayer.open()
+     at runtime (not load time), so order isn't strictly required, but
+     keeping them adjacent makes the dependency obvious. -->
+<script src="js/lightbox-player.js"></script>
+<!-- 6b. Related-video recommendations. Needs App.videos + UI (for buildCard). -->
+<script src="js/related.js"></script>
+<!-- 7. Admin needs everything else. -->
+<script src="js/admin.js"></script>
+<!-- 7a. YouTube-fetcher auto-fills the Add Video form from a pasted link.
+     Loaded after admin.js so it can call Admin.onThumbChange() to refresh
+     the thumbnail preview when the thumbnail URL is populated. -->
+<script src="js/youtube-fetcher.js"></script>
+<!-- 8. Auth gates the Admin Panel. Loaded after Admin so it can intercept calls. -->
+<script src="js/auth.js"></script>
+<!-- 9. App bootstraps last (fetch + initial render + bind entry points). -->
+<script src="js/app.js"></script>
+</body>
+</html>
